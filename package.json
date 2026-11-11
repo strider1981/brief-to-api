@@ -1,0 +1,13 @@
+{
+  "name": "brief-to-api-tooling",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "lint:api": "spectral lint -r tooling/spectral.yaml",
+    "mock": "prism mock examples/rental.openapi.json -p 4010"
+  },
+  "dependencies": {
+    "@stoplight/prism-cli": "5.14.2",
+    "@stoplight/spectral-cli": "6.15.0"
+  }
+}

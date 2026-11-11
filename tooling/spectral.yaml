@@ -1,0 +1,15 @@
+extends: [spectral:oas]
+rules:
+  info-contact: off
+  info-license: off
+  operation-description: error
+  operation-operationId: error
+  operation-tags: error
+  operation-success-response: error
+  operation-traceability:
+    description: Every operation must trace to requirements.
+    given: $.paths.*[get,post,patch,delete]
+    severity: error
+    then:
+      field: x-requirement-ids
+      function: truthy

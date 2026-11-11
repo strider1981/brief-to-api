@@ -1,0 +1,21 @@
+{
+  "kind": "deterministic-samples",
+  "results": [
+    {
+      "sample": "rental",
+      "valid": true,
+      "findings": []
+    },
+    {
+      "sample": "appointments",
+      "valid": true,
+      "findings": []
+    },
+    {
+      "sample": "inventory",
+      "valid": true,
+      "findings": []
+    }
+  ],
+  "live_model_tested": false
+}

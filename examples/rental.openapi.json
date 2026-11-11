@@ -1,0 +1,484 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Bicycle rental",
+    "version": "1.0.0",
+    "description": "I run a bicycle rental shop. Customers reserve bicycles for a time slot. We need to prevent overlapping bookings, allow cancellations until two hours before pickup, and track returns.\n\nStateless mock: responses are examples. Authentication, persistence, availability checks and other business rules are not executed."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:4010"
+    }
+  ],
+  "paths": {
+    "/reservations": {
+      "get": {
+        "operationId": "get_reservation_1",
+        "summary": "List reservations",
+        "description": "List reservations. Confirmed business rules: We need to prevent overlapping bookings, allow cancellations until two hours before pickup, and track returns. Access: . Cross-record rules are documented only in this stateless mock.\n\nStateless mock: responses are examples. Authentication, persistence, availability checks and other business rules are not executed.",
+        "tags": [
+          "Reservation"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Reservation"
+                  }
+                },
+                "examples": {
+                  "success": {
+                    "value": [
+                      {
+                        "id": "demo-001",
+                        "customer_id": "customer-001",
+                        "resource_id": "resource-001",
+                        "starts_at": "2026-12-01T10:00:00Z",
+                        "status": "confirmed"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "error": {
+                    "value": {
+                      "message": "Invalid request"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "error": {
+                    "value": {
+                      "message": "Record not found"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Business-rule conflict (documented example only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "error": {
+                    "value": {
+                      "message": "Business-rule conflict (documented example only)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-requirement-ids": [
+          "R1",
+          "R5"
+        ]
+      },
+      "post": {
+        "operationId": "post_reservation_2",
+        "summary": "Create a reservation",
+        "description": "Create a reservation. Confirmed business rules: We need to prevent overlapping bookings, allow cancellations until two hours before pickup, and track returns. Access: . Cross-record rules are documented only in this stateless mock.\n\nStateless mock: responses are examples. Authentication, persistence, availability checks and other business rules are not executed.",
+        "tags": [
+          "Reservation"
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reservation"
+                },
+                "examples": {
+                  "success": {
+                    "value": {
+                      "id": "demo-001",
+                      "customer_id": "customer-001",
+                      "resource_id": "resource-001",
+                      "starts_at": "2026-12-01T10:00:00Z",
+                      "status": "confirmed"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "error": {
+                    "value": {
+                      "message": "Invalid request"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "error": {
+                    "value": {
+                      "message": "Record not found"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Business-rule conflict (documented example only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "error": {
+                    "value": {
+                      "message": "Business-rule conflict (documented example only)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-requirement-ids": [
+          "R2",
+          "R5"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "customer_id": {
+                    "type": "string",
+                    "description": "Customer or member identifier",
+                    "example": "customer-001"
+                  },
+                  "resource_id": {
+                    "type": "string",
+                    "description": "Bicycle, service or equipment identifier",
+                    "example": "resource-001"
+                  },
+                  "starts_at": {
+                    "type": "string",
+                    "description": "UTC start timestamp",
+                    "example": "2026-12-01T10:00:00Z"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "customer_id",
+                  "resource_id",
+                  "starts_at"
+                ]
+              },
+              "example": {
+                "customer_id": "customer-001",
+                "resource_id": "resource-001",
+                "starts_at": "2026-12-01T10:00:00Z"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reservations/{id}": {
+      "patch": {
+        "operationId": "patch_reservation_3",
+        "summary": "Cancel a reservation / Record a return",
+        "description": "Cancel a reservation. Confirmed business rules: We need to prevent overlapping bookings, allow cancellations until two hours before pickup, and track returns. Access: . Cross-record rules are documented only in this stateless mock.\nRecord a return. Confirmed business rules: We need to prevent overlapping bookings, allow cancellations until two hours before pickup, and track returns. Access: . Cross-record rules are documented only in this stateless mock.\n\nStateless mock: responses are examples. Authentication, persistence, availability checks and other business rules are not executed.",
+        "tags": [
+          "Reservation"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reservation"
+                },
+                "examples": {
+                  "success": {
+                    "value": {
+                      "id": "demo-001",
+                      "customer_id": "customer-001",
+                      "resource_id": "resource-001",
+                      "starts_at": "2026-12-01T10:00:00Z",
+                      "status": "confirmed"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "error": {
+                    "value": {
+                      "message": "Invalid request"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Record not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "error": {
+                    "value": {
+                      "message": "Record not found"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Business-rule conflict (documented example only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "error": {
+                    "value": {
+                      "message": "Business-rule conflict (documented example only)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-requirement-ids": [
+          "R3",
+          "R5",
+          "R4"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "demo-001"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "description": "Current lifecycle status",
+                    "example": "confirmed"
+                  }
+                },
+                "additionalProperties": false,
+                "minProperties": 1
+              },
+              "example": {
+                "status": "confirmed"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Reservation": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Opaque identifier",
+            "example": "demo-001"
+          },
+          "customer_id": {
+            "type": "string",
+            "description": "Customer or member identifier",
+            "example": "customer-001"
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "Bicycle, service or equipment identifier",
+            "example": "resource-001"
+          },
+          "starts_at": {
+            "type": "string",
+            "description": "UTC start timestamp",
+            "example": "2026-12-01T10:00:00Z"
+          },
+          "status": {
+            "type": "string",
+            "description": "Current lifecycle status",
+            "example": "confirmed"
+          }
+        },
+        "required": [
+          "id",
+          "customer_id",
+          "resource_id",
+          "starts_at",
+          "status"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Reservation",
+      "description": "Operations on Reservation records"
+    }
+  ],
+  "x-business-rules": [
+    {
+      "id": "R5",
+      "kind": "rule",
+      "description": "We need to prevent overlapping bookings, allow cancellations until two hours before pickup, and track returns",
+      "source": "I run a bicycle rental shop. Customers reserve bicycles for a time slot. We need to prevent overlapping bookings, allow cancellations until two hours before pickup, and track returns.",
+      "scenarios": [
+        "A conflicting request is documented with a 409 example"
+      ]
+    }
+  ]
+}
